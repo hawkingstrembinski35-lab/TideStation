@@ -1,33 +1,20 @@
 # 听潮站 · 分你一只耳机
 
-雨停后的海边电车站。播放音乐时，角色会跟随播放状态做出反应，海面水光随低频节奏变化。
+雨停后的海边电车站。整合版将动态壁纸、灵动岛、Dock 启动台、浮词桌面歌词和七种桌面卡片放在一起，无需 Wallpaper Engine。
 
-![听潮站海边电车站](scene/station.png)
+**[下载 v1.1.0 Windows x64 免安装包](https://github.com/hawkingstrembinski35-lab/TideStation/releases/download/v1.1.0/TideStation-Complete-1.1.0-win-x64.zip)** · [完整源码](TideStation-Complete-1.1.0-source.zip) · [仅壁纸版 v1.0.0](https://github.com/hawkingstrembinski35-lab/TideStation/releases/tag/v1.0.0)
 
-## 下载与运行
+![听潮站](scene/station.png)
 
-1. 从 [Releases](https://github.com/hawkingstrembinski35-lab/TideStation/releases/latest) 下载 **TideStation-1.0.0-win-x64.zip**，完整解压到独立文件夹。
-2. 双击 **启动听潮站.cmd**，也可以直接运行 **app/TideSolo.exe**。首次启动请等待几秒。
-3. 右键系统托盘的玫瑰图标，可以暂停动画、切换音乐联动、重新置于桌面或退出。
+## 启动与设置
 
-适用于 Windows 10 2004 及以上版本和 Windows 11 的 x64 系统，需要 Microsoft Edge WebView2 运行时。免安装包已包含 .NET 运行时，无需 Wallpaper Engine。当前仅在主显示器上显示。
+完整解压到新文件夹，双击 **启动听潮站整合版.cmd**。需要 Windows 10 2004 或更新的 x64 系统与 WebView2 运行时。新版独立保存设置。旧版同时运行时可能出现两套卡片。
 
-## 音乐联动与隐私
+- 右键托盘蔷薇图标打开控制菜单，双击打开启动台。Ctrl+Alt+F11 切换纯净模式。
+- 默认显示时钟、天气和日历，有媒体信息时显示音乐卡片。在「编辑小组件」中可添加待办、系统监控与专注计时。
+- 「浮词设置与本地歌词」可选择本地歌词。网易云音乐自动同步默认关闭。壁纸音乐联动默认开启，仅在内存中分析系统播放音频，不使用麦克风，不保存音频。
+- 主屏显示。天气查询使用 Open-Meteo，需要联网。可单独使用「仅启动桌面组件.cmd」。
 
-程序读取 Windows 媒体播放状态，并使用 WASAPI 回环在内存中分析默认播放设备的低频。其他应用的声音也可能触发动画。程序不使用麦克风，不保存音频。可在托盘中关闭联动。
+## 源码与构建
 
-若没有响应，请确认默认播放设备使用 32 位浮点或 16 位 PCM 混音格式。切换输出设备后请等待几秒。若资源管理器重启后壁纸消失，请重新启动程序。
-
-本程序不修改原有壁纸工程，不设置开机自启。WebView2 缓存位于 `%LOCALAPPDATA%\TideSoloWallpaper`。
-
-## 从源码构建
-
-在 Windows 上安装 .NET 10 SDK，在仓库根目录用 PowerShell 执行以下命令。
-
-```powershell
-dotnet publish .\TideSolo.csproj -c Release -r win-x64 --self-contained true -o .\publish
-Copy-Item .\scene .\publish\scene -Recurse -Force
-.\publish\TideSolo.exe
-```
-
-桌面嵌入和托盘菜单见 `Solo.cs`，音频分析见 `Audio.cs`，画面和动画资源位于 `scene/`。
+整合版请解压仓库中的 **TideStation-Complete-1.1.0-source.zip**，安装 .NET 10 SDK 后在解压目录运行 PowerShell 脚本 `build.ps1`，输出在 release 目录。仓库根目录的 C# 文件保留了仅壁纸版的实现。
