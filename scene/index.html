@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'">
+  <title>听潮站 · 分你一只耳机</title>
+  <style>
+    * { margin:0; padding:0; user-select:none; pointer-events:none }
+    body { overflow:hidden; background:#151e48 }
+    main { position:absolute; width:1586px; height:992px; transform-origin:0 0; overflow:hidden }
+    img,canvas { display:block; position:absolute }
+    img { inset:0; width:100%; height:100% }
+    #character { left:480px; top:0; width:1106px; height:992px }
+    #character[hidden] { display:none }
+    #sea { left:0; top:318px; width:1056px; height:534px }
+    #lamp { left:1286px; top:0; width:290px; height:296px }
+    #bud { left:838px; top:718px; width:178px; height:148px }
+    main::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,rgba(9,16,56,.32),rgba(12,19,57,.18) 18%,transparent 35%) }
+  </style>
+</head>
+<body>
+  <main>
+    <img id="sky" src="station.png" alt="">
+    <canvas id="character" hidden></canvas>
+    <canvas id="sea"></canvas>
+    <canvas id="lamp" width="435" height="444"></canvas>
+    <canvas id="bud" width="267" height="222"></canvas>
+  </main>
+  <script src="painting.js"></script>
+  <script src="atlas.js"></script>
+  <script src="rig.js"></script>
+  <script src="face.js"></script>
+  <script src="motion.js"></script>
+  <script src="character.js"></script>
+  <script src="tide.js"></script>
+</body>
+</html>

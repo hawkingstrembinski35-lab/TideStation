@@ -1,0 +1,23 @@
+{
+  "title": "听潮站 · 分你一只耳机",
+  "description": "夏末雨停，海上电车站。纯本地风景，支持系统媒体事件与低频水光。",
+  "type": "web",
+  "file": "index.html",
+  "contentrating": "Everyone",
+  "ratingsex": "none",
+  "ratingviolence": "none",
+  "tags": ["Anime"],
+  "general": {
+    "supportsaudioprocessing": true,
+    "properties": {
+      "motion": {"order":1, "text":"风与水 · 动态强度", "type":"slider", "editable":true, "min":0, "max":100, "value":68},
+      "parallax": {"order":2, "text":"微视差", "type":"bool", "value":true},
+      "reactive": {"order":3, "text":"音乐表情与低频水光", "type":"bool", "value":true},
+      "lowpower": {"order":4, "text":"省电 · 最高 12 FPS", "type":"bool", "value":false},
+      "pure": {"order":5, "text":"纯净风景 · 关闭音乐联动", "type":"bool", "value":false},
+      "train": {"order":6, "text":"海上电车", "type":"bool", "value":true},
+      "character": {"order":7, "text":"人物动画", "type":"bool", "value":true},
+      "characterstrength": {"order":8, "text":"人物动画强度", "type":"slider", "editable":true, "min":0, "max":100, "value":80}
+    }
+  }
+}
